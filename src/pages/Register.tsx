@@ -9,6 +9,7 @@ import { ApiService } from '../services/api.service';
 import Icon from '../components/icon';
 import Alert from '../components/alert';
 import { getAuthErrorMessage } from './authError';
+import CheckYourEmail from './generic/CheckYourEmail';
 
 const api = new ApiService();
 
@@ -18,7 +19,6 @@ function Register() {
   const [location, setLocation] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState<boolean>(false);
-  const [submittedMessage, setSubmittedMessage] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [success, setSuccess] = useState<boolean | null>(null);
 
@@ -42,7 +42,6 @@ function Register() {
         setSuccess(false);
       } else {
         setSubmitted(true);
-        setSubmittedMessage(`${response.message || "Company registered."} Check ${email} for the email verification.`);
       }
       return response;
     } catch (error: unknown) {
@@ -54,11 +53,7 @@ function Register() {
   }
 
   if(submitted) {
-    return (
-      <div>
-        {submittedMessage}
-      </div>
-    )
+    return <CheckYourEmail email={email}/>
   }
 
   return (

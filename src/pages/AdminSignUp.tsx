@@ -8,6 +8,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../data/data';
 import Alert from '../components/alert';
 import { getAuthErrorMessage } from './authError';
+import CheckYourEmail from './generic/CheckYourEmail';
 
 
 function AdminSignUp() {
@@ -20,7 +21,6 @@ function AdminSignUp() {
   const [emailValidation, setEmailValidation] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState<boolean>(false);
-  const [submittedMessage, setSubmittedMessage] = useState<string>("");
   const [success, setSuccess] = useState<boolean | null>(null);
 
   const [searchParams] = useSearchParams();
@@ -44,7 +44,6 @@ function AdminSignUp() {
       console.log(response);
       if (response.success) {
         setSubmitted(true);
-        setSubmittedMessage(response.data.message || "Check your email to set up your password.");
       } else {
         setError(response.data.message || "We couldn't create your admin account. Please try again.");
         setSuccess(false);
@@ -85,10 +84,8 @@ function AdminSignUp() {
     return <p>Checking invitation link...</p>;
   }
 
-  if (submitted) {
-    return <>
-      <div>{submittedMessage}</div>
-    </>
+  if(submitted) {
+    return <CheckYourEmail email={email}/>
   }
 
   return (

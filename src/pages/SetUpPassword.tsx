@@ -14,8 +14,6 @@ import { getAuthErrorMessage } from './authError';
 function SetUpPassword() {
   const [confirmPassword, setConfirmPassword] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-  const [submitted, setSubmitted] = useState<boolean>(false);
-  const [submittedMessage, setSubmittedMessage] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [success, setSuccess] = useState<boolean | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -38,8 +36,6 @@ function SetUpPassword() {
     try{
       const response = await api.post("auth/set-password/"+token, {password:password, confirmPassword:password});
       if(response.success){
-        setSubmittedMessage(response.message || "Password set successfully. Redirecting to sign in…");
-        setSubmitted(true);
         location.href = '/login';
         return;
       }
@@ -56,7 +52,6 @@ function SetUpPassword() {
   const passwordValid = confirmPassword.length >= 8 && password.length >= 8;
   const passwordsMatch = password === confirmPassword && passwordValid;
 
-  if (submitted) return <h1>{submittedMessage}</h1>
   return (
     <>
     <main className={styles.main}>
