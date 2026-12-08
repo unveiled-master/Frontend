@@ -16,6 +16,7 @@ import { api, type Product } from "../data/data";
 import { HOST } from "../data/envVariables";
 import styles from "./styles/makeSale.module.css";
 import Alert from "../components/alert";
+import axios from "axios";
 
 type CartItem = {
   product: Product;
@@ -165,7 +166,12 @@ export default function MakeSale() {
       setProducts([...newProds]);
       clearCart();
     } catch(error) {
-      console.error(error);
+      setSuccess(false)
+      setSuccessMessage('Error from server')
+      if(axios.isAxiosError(error)){
+        console.log(error.response)
+        setSuccessMessage(error.response?.data.message)
+      }
     } finally{
       setDisabled(false);
     }
@@ -272,14 +278,13 @@ export default function MakeSale() {
           <p className={styles.pageDescription}>
             Choose products and add them to the current order.
           </p>
-          
-        <Alert success={success} setSuccess={setSuccess} message={message} setSuccessMessage={setSuccessMessage}/>
         </div>
         <div className={styles.cartIndicator}>
           <ShoppingCart size={17} /> {itemCount} {itemCount === 1 ? "item" : "items"}
         </div>
       </header>
 
+        <Alert success={success} setSuccess={setSuccess} message={message} setSuccessMessage={setSuccessMessage}/>
       {checkoutNotice && (
         <div className={styles.successMessage} role="status">
           <Check size={17} /> {checkoutNotice}
@@ -291,7 +296,7 @@ export default function MakeSale() {
         </div>
       )}
 
-      <div className={styles.posLayout}>
+      <div className={styles.posLayout} style={{paddingTop: '16px'}}>
         <section className={styles.catalog} aria-label="Product catalog">
           <div className={styles.catalogHeader}>
             <div>

@@ -22,38 +22,59 @@ import Reports from "./pages/Reports";
 import SettingsPage from "./pages/Settings";
 import LandingPage from "./landing/LandingPage";
 
+import {
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
+import InfiniteCarousel from "./pages/learning/infinitCrousel";
+
+const queryClient = new QueryClient();
+
 function App() {
   return (
-    <Routes>
-      
-      <Route element={<ProtectedRoute/>}>
-        <Route element={<DashboardLayout/>}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/create-product" element={<CreateProduct />} />
-          <Route path="/categories" element={<Categories />} />
-          <Route path="/suppliers" element={<Suppliers />} />
-          <Route path="/create-supplier" element={<CreateSupplier />} />
-          <Route path="/sales" element={<SalesRecord />} />
-          <Route path="/inventory" element={<Inventory />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/create-customer" element={<CreateCustomer />} />
-          <Route path="/reports" element={<Reports />} />
-          <Route path="/settings" element={<SettingsPage />} />
-        </Route>
-        
-        <Route path="/make-sale" element={<MakeSale />} />
-      </Route>
+    <QueryClientProvider client={queryClient}>
+      <Routes>
 
-      <Route element={<NonProtectedRoute/>}>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-      </Route>
-      
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/set-up-admin-account/:token" element={<AdminSignUp />} />
-      <Route path="/set-password/:token" element={<SetUpPassword />} />
-    </Routes>
+        <Route element={<ProtectedRoute />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/create-product" element={<CreateProduct />} />
+            <Route path="/categories" element={<Categories />} />
+            <Route path="/suppliers" element={<Suppliers />} />
+            <Route path="/create-supplier" element={<CreateSupplier />} />
+            <Route path="/sales" element={<SalesRecord />} />
+            <Route path="/inventory" element={<Inventory />} />
+            <Route path="/customers" element={<Customers />} />
+            <Route path="/create-customer" element={<CreateCustomer />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/settings" element={<SettingsPage />} />
+          </Route>
+
+          <Route path="/make-sale" element={<MakeSale />} />
+        </Route>
+
+        <Route element={<NonProtectedRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+        </Route>
+
+        <Route path="/" element={<LandingPage />} />
+        <Route
+          path="/set-up-admin-account/:token"
+          element={<AdminSignUp />}
+        />
+        <Route
+          path="/set-password/:token"
+          element={<SetUpPassword />}
+        />
+        <Route
+          path="/carousel"
+          element={<InfiniteCarousel/>}
+        />
+
+      </Routes>
+    </QueryClientProvider>
   );
 }
 

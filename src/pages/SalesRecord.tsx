@@ -4,8 +4,9 @@ import DataTableHeader from "../components/datatables/dataTableHeader";
 import type { features } from "../components/features";
 import { api, type Sale } from "../data/data";
 import styles from "./styles/dashboard.module.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Decimal from "decimal.js";
+import { useQuery } from "@tanstack/react-query";
 
 const columnHelper = createColumnHelper<typeof features, Sale>();
 
@@ -56,23 +57,22 @@ const columns = columnHelper.columns([
 ]);
 export default function SalesRecord () {
 
-  const [sales, setSales] = useState<Sale[]>([]);
-
-  useEffect(() => {
-    const fetch = async () => {
-      const ps: Sale[] = await api.get('sales');
-      // const image: Image = await ps.image;
-      // const category: Category = await ps.category;
-      console.log(ps);
-      setSales(ps);
+  const { data, isPending ,error } = useQuery<Sale[]>({
+    queryKey: ['sales'],
+    queryFn: async () => {
+      const response = await api.get('sales');
+      return response;
     }
-    fetch();
-  }, [])
+  })
+
+  if (error) return <h1>Error Loading sales: {error.message}</h1>
+  if (isPending) return <h1>Loading Sales</h1>
+
 
   return <>
     <section>
       <DataTableHeader buttonClick={() => {}} onChange={() => {}} value="" addItem="Sale Record"/>
-      <DataTable data={sales} columns={columns}/>
+      <DataTable data={data} columns={columns}/>
     </section>
   </>
 }
