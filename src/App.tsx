@@ -26,7 +26,6 @@ import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
-import InfiniteCarousel from "./pages/learning/infinitCrousel";
 
 const queryClient = new QueryClient();
 
@@ -68,11 +67,6 @@ function App() {
           path="/set-password/:token"
           element={<SetUpPassword />}
         />
-        <Route
-          path="/carousel"
-          element={<InfiniteCarousel/>}
-        />
-
       </Routes>
     </QueryClientProvider>
   );
